@@ -95,16 +95,20 @@ jobs:
       tag: ${{ needs.release-please.outputs.tag_name }}
       chrome-extension-id: ${{ vars.CHROME_EXTENSION_ID }}
       chrome-publisher-id: ${{ vars.CHROME_PUBLISHER_ID }}
+      # Named here, not left to the shared workflow's default: a renamed
+      # default would create a new, unprotected environment.
+      environment: chrome-web-store
     secrets:
       GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
       GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
       CHROME_SIGNING_PRIVATE_KEY: ${{ secrets.CHROME_SIGNING_PRIVATE_KEY }}
 
-  # Every pull request, Renovate's bumps included, runs the
-  # pinned workflow on its own build in dry-run: packaging only, no
-  # environment, no secrets, no store call. contents: write is the called
-  # job's fixed ceiling; a dry run writes nothing.
+  # Every pull request, Renovate's bumps included, runs the pinned workflow on
+  # its own build in dry-run: it checks the call, the artifact download and the
+  # zip. No key, so no CRX signing (extension-publish's own CI signs at every
+  # commit); no environment, no secrets, no store call. contents: write is the
+  # called job's fixed ceiling; a dry run writes nothing.
   publish-check:
     if: github.event_name == 'pull_request'
     needs: build
