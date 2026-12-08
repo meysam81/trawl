@@ -80,59 +80,38 @@ jobs:
         with:
           release-type: node
 
+  # Packages, signs, attaches to the release and submits to the Chrome Web
+  # Store through the shared workflow, after a reviewer approves the
+  # chrome-web-store environment.
   publish:
     if: needs.release-please.outputs.releases_created == 'true'
     needs: [release-please, build]
-    runs-on: ubuntu-latest
     permissions:
       contents: write
-    steps:
-      - name: Checkout
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
-      - name: Download build artifact
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
-        with:
-          name: ${{ needs.build.outputs.artifact-name }}
-          path: dist
-      - name: Install crx3
-        env:
-          # renovate: go=github.com/mediabuyerbot/go-crx3
-          CRX3_VERSION: v1.7.1
-        run: |
-          go install "github.com/mediabuyerbot/go-crx3/crx3@${CRX3_VERSION}"
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
-      - name: Write signing key
-        env:
-          CHROME_SIGNING_PRIVATE_KEY: ${{ secrets.CHROME_SIGNING_PRIVATE_KEY }}
-        run: |
-          echo "$CHROME_SIGNING_PRIVATE_KEY" > key.pem
-          chmod 400 key.pem
-          head -1 key.pem | grep -q "BEGIN PRIVATE KEY" || {
-            echo "ERROR: key is not PKCS#8 format (expected '-----BEGIN PRIVATE KEY-----')"
-            echo "Convert with: openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in old.pem -out new.pem"
-            exit 1
-          }
-      - name: Sign Chrome extension
-        run: |
-          crx3 pack dist -p key.pem -o trawl.crx
-          ls -lh trawl.crx
-      - name: Create ZIP for Chrome Web Store
-        run: |
-          (cd dist && zip -r ../trawl.zip .)
-          ls -lh trawl.zip
-      - name: Upload release assets
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG_NAME: ${{ needs.release-please.outputs.tag_name }}
-        run: gh release upload "$TAG_NAME" trawl.crx trawl.zip --clobber
-      - name: Publish to Chrome Web Store
-        run: ./scripts/publish-chrome-webstore.sh trawl.crx
-        env:
-          CHROME_EXTENSION_ID: ${{ vars.CHROME_EXTENSION_ID }}
-          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
-          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-          PUBLISH: "true"
-      - if: always()
-        name: Cleanup
-        run: rm -f key.pem
+    uses: meysam81/extension-publish/.github/workflows/publish.yml@2a2d5327c1d2551327d634642bc7e10f90e4d7ef # v0.0.1
+    with:
+      artifact: ${{ needs.build.outputs.artifact-name }}
+      name: trawl
+      tag: ${{ needs.release-please.outputs.tag_name }}
+      chrome-extension-id: ${{ vars.CHROME_EXTENSION_ID }}
+      chrome-publisher-id: ${{ vars.CHROME_PUBLISHER_ID }}
+    secrets:
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+      CHROME_SIGNING_PRIVATE_KEY: ${{ secrets.CHROME_SIGNING_PRIVATE_KEY }}
+
+  # Every pull request, Renovate's bumps included, runs the
+  # pinned workflow on its own build in dry-run: packaging only, no
+  # environment, no secrets, no store call. contents: write is the called
+  # job's fixed ceiling; a dry run writes nothing.
+  publish-check:
+    if: github.event_name == 'pull_request'
+    needs: build
+    permissions:
+      contents: write
+    uses: meysam81/extension-publish/.github/workflows/publish.yml@2a2d5327c1d2551327d634642bc7e10f90e4d7ef # v0.0.1
+    with:
+      artifact: ${{ needs.build.outputs.artifact-name }}
+      name: trawl
+      dry-run: true
