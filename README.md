@@ -5,7 +5,7 @@
 <h1 align="center">Trawl</h1>
 
 <p align="center">
-  <strong>Find, check and export the email addresses on any web page, without leaving your browser.<br>A free, local-only alternative to Hunter.io: no account, no API key, no quota.</strong>
+  <strong>Find, check and export the email addresses on any web page, without leaving your browser. A free alternative to Hunter.io with no account, no API key and no quota.</strong>
 </p>
 
 <p align="center">
