@@ -15,7 +15,6 @@
   <a href="https://developer.mend.io/github/meysam81/trawl"><img alt="Renovate" src="https://img.shields.io/badge/renovate-enabled-1f8b4c?logo=renovatebot&logoColor=white&style=flat-square"></a>
   <br>
   <a href="https://chromewebstore.google.com/detail/oceiggipjdnciogokidgkopppgmlobmg?utm_source=github&utm_medium=readme&utm_campaign=badge"><img alt="Chrome Web Store version" src="https://img.shields.io/chrome-web-store/v/oceiggipjdnciogokidgkopppgmlobmg?label=chrome%20web%20store&logo=googlechrome&logoColor=white&style=flat-square"></a>
-  <a href="https://chromewebstore.google.com/detail/oceiggipjdnciogokidgkopppgmlobmg?utm_source=github&utm_medium=readme&utm_campaign=badge"><img alt="Chrome Web Store users" src="https://img.shields.io/chrome-web-store/users/oceiggipjdnciogokidgkopppgmlobmg?label=users&logo=googlechrome&logoColor=white&style=flat-square"></a>
   <a href="https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3"><img alt="Manifest V3" src="https://img.shields.io/badge/manifest-v3-4285F4?logo=googlechrome&logoColor=white&style=flat-square"></a>
   <a href="#privacy"><img alt="No account, no telemetry" src="https://img.shields.io/badge/data-stays%20in%20your%20browser-2ea44f?style=flat-square"></a>
 </p>
