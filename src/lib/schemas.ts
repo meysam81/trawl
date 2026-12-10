@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-export const EmailTypeSchema = z.enum(["personal", "role", "disposable"]);
+const EmailTypeSchema = z.enum(["personal", "role", "disposable"]);
 export type EmailType = z.infer<typeof EmailTypeSchema>;
 
-export const ProviderSchema = z.enum([
+const ProviderSchema = z.enum([
   "gmail",
   "outlook",
   "yahoo",
@@ -37,20 +37,16 @@ export const ScanRecordSchema = z.object({
 });
 export type ScanRecord = z.infer<typeof ScanRecordSchema>;
 
-export const UrlVisibilityModeSchema = z.enum(["all", "visible", "viewport"]);
+const UrlVisibilityModeSchema = z.enum(["all", "visible", "viewport"]);
 export type UrlVisibilityMode = z.infer<typeof UrlVisibilityModeSchema>;
 
-export const UrlSourceModeSchema = z.enum([
-  "anchors",
-  "comprehensive",
-  "everything",
-]);
+const UrlSourceModeSchema = z.enum(["anchors", "comprehensive", "everything"]);
 export type UrlSourceMode = z.infer<typeof UrlSourceModeSchema>;
 
-export const UrlSortModeSchema = z.enum(["alpha", "pageOrder"]);
+const UrlSortModeSchema = z.enum(["alpha", "pageOrder"]);
 export type UrlSortMode = z.infer<typeof UrlSortModeSchema>;
 
-export const UrlRecordSchema = z.object({
+const UrlRecordSchema = z.object({
   url: z.string().url(),
   domain: z.string().min(1),
   firstIndex: z.number().int().nonnegative(),
@@ -58,7 +54,7 @@ export const UrlRecordSchema = z.object({
 });
 export type UrlRecord = z.infer<typeof UrlRecordSchema>;
 
-export const UrlSettingsSchema = z.object({
+const UrlSettingsSchema = z.object({
   visibilityMode: UrlVisibilityModeSchema.default("visible"),
   sourceMode: UrlSourceModeSchema.default("comprehensive"),
   sortMode: UrlSortModeSchema.default("alpha"),
