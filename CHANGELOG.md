@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.1](https://github.com/meysam81/trawl/compare/v1.1.0...v1.1.1) (2026-12-11)
+
+
+### Features
+
+* **popup:** a sponsor link, and the README asks once instead of three badges ([#22](https://github.com/meysam81/trawl/issues/22)) ([a8352bd](https://github.com/meysam81/trawl/commit/a8352bd94dcc2c2425b16bf428b8e1404b220f91))
+
+
+### Miscellaneous Chores
+
+* prepare release 1.1.1 ([51557c0](https://github.com/meysam81/trawl/commit/51557c097ca01f90ab9d09953e2d07b36a11d7ee))
+
 ## [1.1.0](https://github.com/meysam81/trawl/compare/v1.0.3...v1.1.0) (2026-05-29)
 
 
