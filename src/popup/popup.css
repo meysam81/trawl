@@ -308,7 +308,18 @@ button {
   padding-top: 10px;
   border-top: 1px solid #ececf1;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-link {
+  color: #6b6b80;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
 }
 
 .footer-btn {
