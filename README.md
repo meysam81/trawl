@@ -85,12 +85,6 @@ Bug reports and fixes are welcome: [CONTRIBUTING.md](CONTRIBUTING.md) covers the
 code is laid out. Please report vulnerabilities privately, as [SECURITY.md](SECURITY.md)
 describes.
 
-## Sponsors
-
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub-Sponsors-ea4aaa?logo=github)](https://github.com/sponsors/meysam81)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/meysam)
-[![Patreon](https://img.shields.io/badge/Patreon-support-F96854?logo=patreon&logoColor=white)](https://patreon.com/meysam81)
-
 ## License
 
 [MIT](LICENSE). Copyright 2026 Meysam.
@@ -98,4 +92,4 @@ describes.
 ---
 
 If Trawl saved you a subscription, a [star](https://github.com/meysam81/trawl) helps other people
-find it.
+find it. If you want to back the work, you can [sponsor it](https://github.com/sponsors/meysam81).
