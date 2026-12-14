@@ -43,3 +43,7 @@ files.txt
 *.bk
 .secrets
 docs/superpowers
+
+# rendered by `bun run store`
+/store/
+test-results

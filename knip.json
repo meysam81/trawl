@@ -4,13 +4,15 @@
     "src/background/service-worker.ts",
     "src/content/extractor.ts",
     "src/popup/popup.ts",
-    "src/dashboard/dashboard.ts"
+    "src/dashboard/dashboard.ts",
+    "e2e/*.spec.ts"
   ],
   "ignoreDependencies": [
     "@types/chrome",
     "prettier"
   ],
   "project": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "e2e/**/*.ts"
   ]
 }
