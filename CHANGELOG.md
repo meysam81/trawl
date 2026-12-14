@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.0](https://github.com/meysam81/trawl/compare/v1.1.1...v1.2.0) (2026-12-14)
+
+
+### Features
+
+* a new icon, a net with one caught cell ([e409647](https://github.com/meysam81/trawl/commit/e40964723cd494e4205bd4c611bc6ac21afc7837))
+
+
+### Bug Fixes
+
+* draw the 16px toolbar icon for its size ([#29](https://github.com/meysam81/trawl/issues/29)) ([d993752](https://github.com/meysam81/trawl/commit/d9937528e03a40fbae2864e33fb50a533725174d))
+* fill the dashboard's confidence bars to the score ([#30](https://github.com/meysam81/trawl/issues/30)) ([40d8fb8](https://github.com/meysam81/trawl/commit/40d8fb82d0df17766b23461ed626866cb270ba03))
+* say what stays in the browser instead of "100% local" ([#31](https://github.com/meysam81/trawl/issues/31)) ([95145b9](https://github.com/meysam81/trawl/commit/95145b9a53c0c33ec967bfc77bef2b7dc13c5fec))
+
 ## [1.1.1](https://github.com/meysam81/trawl/compare/v1.1.0...v1.1.1) (2026-12-11)
 
 
