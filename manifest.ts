@@ -6,7 +6,7 @@ export default defineManifest({
   name: "Trawl — Email Finder & Extractor",
   version: pkg.version,
   description:
-    "Zero-cloud email intelligence. Extract, validate, and discover email addresses from any web page.",
+    "Find, check and export the email addresses on any web page. No account, no API key, no quota.",
   action: {
     default_popup: "src/popup/popup.html",
     default_icon: {

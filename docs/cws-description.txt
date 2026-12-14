@@ -1,4 +1,4 @@
-Trawl finds, validates, and exports email addresses from any web page — with zero cloud dependency. All data stays in your browser. No accounts, no API keys, no subscriptions, no usage limits.
+Trawl finds, validates, and exports email addresses from any web page. What it finds stays in your browser. No accounts, no API keys, no subscriptions, no usage limits.
 
 Install Trawl and start extracting verified email addresses in seconds.
 
@@ -57,12 +57,12 @@ KEYBOARD SHORTCUTS
 
 PRIVACY AND PERMISSIONS
 
-Trawl is built with a zero-cloud architecture. Your data never leaves your browser.
+There is no Trawl server. What Trawl finds is kept in your browser and is not synced.
 
 - No accounts required
 - No telemetry or analytics
 - No cloud storage or sync
-- All data stored locally in Chrome's encrypted storage
+- All data stored locally in Chrome's extension storage
 
 The only external network requests Trawl makes are:
 - DNS-over-HTTPS queries (Cloudflare/Google) for MX record validation

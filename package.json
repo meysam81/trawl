@@ -3,7 +3,7 @@
     "loglevel": "^1.9.2",
     "zod": "^4.3.6"
   },
-  "description": "Zero-cloud email intelligence tool. Extract, validate, and discover email addresses from any web page.",
+  "description": "Find, check and export the email addresses on any web page. No account, no API key, no quota.",
   "devDependencies": {
     "@crxjs/vite-plugin": "^3.0.0",
     "@playwright/test": "1.64.1",
