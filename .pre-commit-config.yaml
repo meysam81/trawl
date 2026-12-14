@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/oxc-project/mirrors-oxlint
-    rev: 092bf9c55e3f53ebe8a4729b28258b7fcf9adaf0 # frozen: v1.95.0
+    rev: 61e91a99292f51a10d4951cf9e77b1c58925e1fb # frozen: v1.96.0
     hooks:
       - id: oxlint
         verbose: false
@@ -53,7 +53,7 @@ repos:
       - id: commitlint
         language: node
         stages: [commit-msg]
-        additional_dependencies: ["@commitlint/config-conventional@21.2.4"]
+        additional_dependencies: ["@commitlint/config-conventional@21.3.0"]
   - repo: https://github.com/rhysd/actionlint
     rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
     hooks:
